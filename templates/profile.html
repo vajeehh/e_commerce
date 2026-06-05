@@ -1,0 +1,71 @@
+<!-- profile.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="profile-page">
+
+    <div class="profile-container">
+
+        <!-- LEFT -->
+
+        <div class="profile-left">
+
+            <div class="profile-image">
+
+                👤
+
+            </div>
+
+            <h2>{{ request.user.username }}</h2>
+
+            <p>{{ request.user.email }}</p>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="profile-right">
+
+            <h1>My Profile</h1>
+
+            <div class="profile-box">
+
+                <h3>Username</h3>
+
+                <p>{{ request.user.username }}</p>
+
+            </div>
+
+            <div class="profile-box">
+
+                <h3>Email</h3>
+
+                <p>{{ request.user.email }}</p>
+
+            </div>
+
+            <div class="profile-box">
+
+                <h3>Date Joined</h3>
+
+                <p>{{ request.user.date_joined }}</p>
+
+            </div>
+
+            <a href="{% url 'logout' %}"
+               class="profile-btn">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+```

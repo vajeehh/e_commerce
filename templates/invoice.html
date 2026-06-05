@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="invoice-page">
+
+    <div class="invoice-container">
+
+        <!-- HEADER -->
+
+        <div class="invoice-header">
+
+            <div class="invoice-logo">
+
+                <h1>PrimeShop</h1>
+
+                <p>Premium Fashion Store</p>
+
+            </div>
+
+            <div class="invoice-id">
+
+                <h2>Invoice</h2>
+
+                <p>Order ID : #{{ order.id }}</p>
+
+                <p>Date : {{ order.created_at }}</p>
+
+            </div>
+
+        </div>
+
+        <!-- DETAILS -->
+
+        <div class="invoice-details">
+
+            <div class="details-box">
+
+                <h3>Customer Details</h3>
+
+                <p><strong>Name :</strong> {{ order.name }}</p>
+
+                <p><strong>Phone :</strong> {{ order.phone }}</p>
+
+                <p><strong>Email :</strong> {{ order.email }}</p>
+
+            </div>
+
+            <div class="details-box">
+
+                <h3>Shipping Address</h3>
+
+                <p>{{ order.address }}</p>
+
+                <p>{{ order.city }}</p>
+
+                <p>{{ order.pincode }}</p>
+
+                <p><strong>Payment :</strong>
+                    {{ order.payment_method }}
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <table class="invoice-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Product</th>
+
+                    <th>Qty</th>
+
+                    <th>Price</th>
+
+                    <th>Total</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in items %}
+
+                <tr>
+
+                    <td>
+
+                        <div class="invoice-product">
+
+                            <img src="{{ item.product.image.url }}">
+
+                            <div>
+
+                                <h4>{{ item.product.name }}</h4>
+
+                                <p>
+                                    {{ item.product.category.name }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>{{ item.quantity }}</td>
+
+                    <td>
+                        ₹{{ item.product.offer_price }}
+                    </td>
+
+                    <td>
+                        ₹{{ item.total_price }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <!-- TOTAL -->
+
+        <div class="invoice-total">
+
+            <div class="total-box">
+
+                <div class="total-row">
+
+                    <span>Subtotal</span>
+
+                    <span>₹{{ order.total_price }}</span>
+
+                </div>
+
+                <div class="total-row">
+
+                    <span>Shipping</span>
+
+                    <span>Free</span>
+
+                </div>
+
+                <div class="total-row grand-total">
+
+                    <span>Total</span>
+
+                    <span>₹{{ order.total_price }}</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="invoice-actions">
+
+            <a href="/" class="invoice-btn shop-btn">
+
+                Continue Shopping
+
+            </a>
+
+            <button onclick="window.print()"
+                    class="invoice-btn print-btn">
+
+                Print Invoice
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

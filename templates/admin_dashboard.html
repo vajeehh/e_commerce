@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="admin-dashboard">
+
+    <!-- SIDEBAR -->
+
+    <div class="admin-sidebar">
+
+       <div class="admin-logo">
+    <h2>LUX<span>STORE</span></h2>
+</div>
+
+<ul>
+
+    <li>
+        <a href="{% url 'admin_dashboard' %}">
+            🏠 Dashboard
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'product_list' %}">
+            📦 Products
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'orders_list' %}">
+            🛒 Orders
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'users_list' %}">
+            👥 Users
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'payment_list' %}">
+            💳 Payments
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'settings_page' %}">
+            ⚙ Settings
+        </a>
+    </li>
+
+</ul>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="admin-main">
+
+        <!-- TOP -->
+
+        <div class="admin-top">
+
+            <h1>Admin Dashboard</h1>
+
+            <a href="" class="add-product-btn">
+                + Add Product
+            </a>
+
+        </div>
+
+       <div class="dashboard-cards">
+
+    <div class="dash-card">
+        <h3>Total Products</h3>
+        <h2>{{ total_products }}</h2>
+    </div>
+
+    <div class="dash-card">
+        <h3>Total Orders</h3>
+        <h2>{{ total_orders }}</h2>
+    </div>
+
+    <div class="dash-card">
+        <h3>Total Users</h3>
+        <h2>{{ total_users }}</h2>
+    </div>
+
+    <div class="dash-card">
+        <h3>Total Revenue</h3>
+        <h2>₹{{ total_revenue }}</h2>
+    </div>
+
+    <!-- ADD HERE -->
+
+    <div class="dash-card">
+        <h3>Today's Sales</h3>
+        <h2>₹{{ today_sales }}</h2>
+    </div>
+
+</div>
+        <!-- TABLE -->
+
+        <div class="recent-orders">
+
+            <div class="table-head">
+
+                <h2>Recent Orders</h2>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Status</th>
+                        <th>Price</th>
+                    </tr>
+
+                </thead>
+
+<tbody>
+
+{% for order in recent_orders %}
+
+<tr>
+
+    <td>#{{ order.id }}</td>
+
+    <td>{{ order.user.username }}</td>
+
+    <td>{{ order.product.name }}</td>
+
+    <td>
+        <span class="status completed">
+            {{ order.status }}
+        </span>
+    </td>
+
+    <td>₹{{ order.total_price }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

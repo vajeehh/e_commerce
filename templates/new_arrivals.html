@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}New Arrivals{% endblock %}
+
+{% block content %}
+
+<section class="featured-section">
+
+    <div class="section-title">
+
+        <span></span>
+
+        <h2>New Arrivals</h2>
+
+        <span></span>
+
+    </div>
+
+    <div class="featured-grid">
+
+        {% for product in products %}
+
+        <div class="featured-card">
+
+            <img src="{{ product.image.url }}"
+                 alt="{{ product.name }}">
+
+            <div class="discount-badge">
+                NEW
+            </div>
+
+            <div class="featured-content">
+
+                <h3>{{ product.name }}</h3>
+
+                <div class="price-row">
+
+                    <div class="offer-price">
+                        ₹{{ product.offer_price }}
+                    </div>
+
+                    <div class="real-price">
+                        ₹{{ product.price }}
+                    </div>
+
+                </div>
+
+                <a href="{% url 'product_detail' product.id %}"
+                   class="add-cart-btn">
+
+                    View Product
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <h2>No New Products</h2>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

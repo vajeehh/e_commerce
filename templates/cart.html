@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="cart-page">
+
+    <!-- LEFT SIDE -->
+
+    <div class="cart-left">
+
+        {% for item in cart_items %}
+
+        <div class="cart-card">
+
+            <!-- IMAGE -->
+
+            <div class="cart-image">
+
+                <img src="{{ item.product.image.url }}">
+
+            </div>
+
+            <!-- CONTENT -->
+
+            <div class="cart-content">
+
+                <h2>{{ item.product.name }}</h2>
+
+                <p class="cart-category">
+
+                    {{ item.product.category.name }}
+
+                </p>
+
+                <div class="cart-price">
+
+                    ₹{{ item.product.offer_price }}
+
+                </div>
+
+                <!-- QUANTITY -->
+
+                <div class="quantity-box">
+
+    <a href="{% url 'decrease_quantity' item.id %}"
+       class="qty-btn">
+
+        -
+
+    </a>
+
+    <span class="qty-count">
+
+        {{ item.quantity }}
+
+    </span>
+
+    <a href="{% url 'increase_quantity' item.id %}"
+       class="qty-btn">
+
+        +
+
+    </a>
+
+</div>
+            </div>
+
+            <!-- RIGHT -->
+
+            <div class="cart-right">
+
+                <div class="item-total">
+
+                    ₹{{ item.total_price }}
+
+                </div>
+
+                <a href="{% url 'remove_item' item.id %}"
+                   class="remove-btn">
+
+                    Remove
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <h2 style="color:black;">
+            Your cart is empty
+        </h2>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- SUMMARY -->
+
+    <div class="cart-summary">
+
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+
+            <span>Items</span>
+
+            <span>{{ cart_items.count }}</span>
+
+        </div>
+
+        <div class="summary-row">
+
+            <span>Total</span>
+
+            <span>₹{{ total }}</span>
+
+        </div>
+
+        <div class="summary-total">
+
+            <span>Grand Total</span>
+
+            <span>₹{{ total }}</span>
+
+        </div>
+
+        <a href="{% url 'checkout' %}" class="checkout-btn">
+
+            Checkout
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

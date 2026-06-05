@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="products-container">
+
+    {% for product in products %}
+
+    <div class="product-card">
+
+        <img src="{{ product.image.url }}" alt="">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>₹{{ product.price }}</p>
+
+        <a href="{% url 'edit_product' product.id %}">
+            Edit
+        </a>
+
+        <a href="{% url 'delete_product' product.id %}">
+            Delete
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

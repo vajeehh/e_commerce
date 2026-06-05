@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="featured-section">
+
+    <!-- TITLE -->
+
+    <div class="section-title">
+
+        <span></span>
+
+        <h2>
+            {{ category_name }}
+        </h2>
+
+        <span></span>
+
+    </div>
+
+
+    <!-- PRODUCTS -->
+
+    <div class="featured-grid">
+
+        {% for product in products %}
+
+        <div class="featured-card">
+
+            <!-- CLICKABLE IMAGE -->
+
+            <a href="{% url 'product_detail' product.id %}">
+
+                <img src="{{ product.image.url }}">
+
+            </a>
+
+
+            <!-- OFFER -->
+
+            <span class="discount-badge">
+
+                {{ product.offer_percentage }}% OFF
+
+            </span>
+
+
+            <!-- CONTENT -->
+
+            <div class="featured-content">
+
+                <!-- PRODUCT NAME -->
+
+                <a href="{% url 'product_detail' product.id %}"
+                   class="product-link">
+
+                    <h3>{{ product.name }}</h3>
+
+                </a>
+
+
+                <!-- PRICE -->
+
+                <div class="price-row">
+
+                    <span class="offer-price">
+
+                        ₹{{ product.offer_price }}
+
+                    </span>
+
+                    <span class="real-price">
+
+                        ₹{{ product.price }}
+
+                    </span>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="product-buttons">
+
+                    <!-- VIEW -->
+
+                    <a href="{% url 'product_detail' product.id %}"
+                       class="view-btn">
+
+                        VIEW DETAILS
+
+                    </a>
+
+
+                    <!-- CART -->
+
+                    <a href="{% url 'add_to_cart' product.id %}"
+                       class="cart-btn">
+
+                        🛒
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

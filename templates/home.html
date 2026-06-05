@@ -1,0 +1,289 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}MenVerse{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="lux-hero"></section>
+
+
+<!-- FEATURE BAR -->
+
+<section class="feature-bar">
+
+    <div class="feature-box">
+        🚚 FREE SHIPPING
+        <p>Orders above ₹1499</p>
+    </div>
+
+    <div class="feature-box">
+        🏆 PREMIUM QUALITY
+        <p>Best quality guaranteed</p>
+    </div>
+
+    <div class="feature-box">
+        🔄 EASY RETURNS
+        <p>7 days return policy</p>
+    </div>
+
+    <div class="feature-box">
+        🔒 SECURE PAYMENT
+        <p>100% secure checkout</p>
+    </div>
+
+</section>
+
+
+<!-- CATEGORY SECTION -->
+
+<section class="category-section">
+
+    <div class="section-title">
+
+        <span></span>
+
+        <h2>SHOP BY CATEGORY</h2>
+
+        <span></span>
+
+    </div>
+
+    <div class="category-grid">
+
+        <!-- SHIRTS -->
+
+        <a href="{% url 'category_products' 'Shirts' %}"
+           class="category-card">
+
+            <img src="{% static 'images/shirt.webp' %}">
+
+            <div class="category-overlay">
+
+                <h3>SHIRTS</h3>
+
+            </div>
+
+        </a>
+
+
+        <!-- TSHIRTS -->
+
+        <a href="{% url 'category_products' 'T-Shirts' %}"
+           class="category-card">
+
+            <img src="{% static 'images/t-shirts.jpg' %}">
+
+            <div class="category-overlay">
+
+                <h3>T-SHIRTS</h3>
+
+            </div>
+
+        </a>
+
+
+        <!-- JEANS -->
+
+        <a href="{% url 'category_products' 'Jeans' %}"
+           class="category-card">
+
+            <img src="{% static 'images/pant.webp' %}">
+
+            <div class="category-overlay">
+
+                <h3>JEANS</h3>
+
+            </div>
+
+        </a>
+
+
+        <!-- JACKETS -->
+
+        <a href="{% url 'category_products' 'Jackets' %}"
+           class="category-card">
+
+            <img src="{% static 'images/images1.webp' %}">
+
+            <div class="category-overlay">
+
+                <h3>JACKETS</h3>
+
+            </div>
+
+        </a>
+
+
+        <!-- SHORTS -->
+
+        <a href="{% url 'category_products' 'Shorts' %}"
+           class="category-card">
+
+            <img src="{% static 'images/shorts.jpg' %}">
+
+            <div class="category-overlay">
+
+                <h3>SHORTS</h3>
+
+            </div>
+
+        </a>
+
+
+        <!-- ACCESSORIES -->
+
+        <a href="{% url 'category_products' 'Accessories' %}"
+           class="category-card">
+
+            <img src="{% static 'images/accessories.webp' %}">
+
+            <div class="category-overlay">
+
+                <h3>ACCESSORIES</h3>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURED PRODUCTS -->
+
+<section class="featured-section">
+
+    <div class="section-title">
+
+        <span></span>
+
+        <h2>FEATURED COLLECTION</h2>
+
+        <span></span>
+
+    </div>
+
+    <div class="featured-grid">
+
+        {% for product in products %}
+
+        <div class="featured-card">
+
+            <!-- OFFER -->
+
+            <span class="discount-badge">
+
+                {{ product.offer_percentage }}% OFF
+
+            </span>
+
+
+            <!-- IMAGE -->
+
+            <a href="{% url 'product_detail' product.id %}">
+
+                <img src="{{ product.image.url }}">
+
+            </a>
+
+
+            <!-- CONTENT -->
+
+            <div class="featured-content">
+
+                <a href="{% url 'product_detail' product.id %}"
+                   class="product-link">
+
+                    <h3>{{ product.name }}</h3>
+
+                </a>
+
+                <div class="rating">
+
+                    ⭐⭐⭐⭐⭐
+
+                    <span>(120)</span>
+
+                </div>
+
+
+                <!-- PRICE -->
+
+                <div class="price-row">
+
+                    <span class="offer-price">
+
+                        ₹{{ product.offer_price }}
+
+                    </span>
+
+                    <span class="real-price">
+
+                        ₹{{ product.price }}
+
+                    </span>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <a href="{% url 'add_to_cart' product.id %}"
+                   class="cart-btn">
+
+                    🛒
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- BOTTOM FEATURES -->
+
+<section class="bottom-feature">
+
+    <div class="bottom-box">
+
+        💎
+
+        <h4>Premium Materials</h4>
+
+        <p>Finest quality materials</p>
+
+    </div>
+
+    <div class="bottom-box">
+
+        🎧
+
+        <h4>24/7 Support</h4>
+
+        <p>Always ready to help</p>
+
+    </div>
+
+    <div class="bottom-box">
+
+        🎁
+
+        <h4>Exclusive Offers</h4>
+
+        <p>Best fashion deals</p>
+
+    </div>
+
+</section>
+
+{% endblock %}

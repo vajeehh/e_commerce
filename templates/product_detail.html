@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="product-detail">
+
+    <!-- LEFT IMAGE -->
+
+    <div class="product-image">
+
+        <img src="{{ product.image.url }}">
+
+    </div>
+
+    <!-- RIGHT CONTENT -->
+
+    <div class="product-info">
+
+        <span class="product-category">
+
+            {{ product.category.name }}
+
+        </span>
+
+        <h1>
+
+            {{ product.name }}
+
+        </h1>
+
+        <!-- PRICE -->
+
+        <div class="price-box">
+
+            <span class="offer-price">
+
+                ₹{{ product.offer_price }}
+
+            </span>
+
+            <span class="real-price">
+
+                ₹{{ product.price }}
+
+            </span>
+
+        </div>
+
+        <!-- DESCRIPTION -->
+
+        <p class="product-description">
+
+            {{ product.description }}
+
+        </p>
+
+        <!-- STOCK -->
+
+        {% if product.stock > 0 %}
+
+        <p class="stock in-stock">
+
+            In Stock : {{ product.stock }}
+
+        </p>
+
+        {% else %}
+
+        <p class="stock out-stock">
+
+            Out Of Stock
+
+        </p>
+
+        {% endif %}
+
+        <!-- BUTTONS -->
+
+        <div class="product-buttons">
+
+            <a href="{% url 'add_to_cart' product.id %}"
+               class="add-cart-btn">
+
+                🛒 Add To Cart
+
+            </a>
+
+            <a href="{% url 'home' %}"
+               class="back-btn">
+
+                ← Continue Shopping
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

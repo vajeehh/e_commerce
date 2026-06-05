@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+
+<section class="contact-page">
+
+    <div class="contact-container">
+
+        <!-- LEFT -->
+
+        <div class="contact-left">
+
+            <h4>GET IN TOUCH</h4>
+
+            <h1>
+                Contact <span>MenVerse</span>
+            </h1>
+
+            <p>
+                Have questions about your order, products,
+                or support? Our team is here to help you.
+            </p>
+
+            <div class="contact-info">
+
+                <div class="info-box">
+                    <h3>📍 Address</h3>
+                    <p>MenVerse Fashion Store, Kerala, India</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>📞 Phone</h3>
+                    <p>+91 7902378707</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>📧 Email</h3>
+                    <p>support@menverse.com</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="contact-right">
+
+            <h2>Send Message</h2>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="input-box">
+
+                    <label>Full Name</label>
+
+                    <input type="text"
+                           name="name"
+                           placeholder="Enter your name"
+                           required>
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>Email</label>
+
+                    <input type="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           required>
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>Subject</label>
+
+                    <input type="text"
+                           name="subject"
+                           placeholder="Enter subject"
+                           required>
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>Message</label>
+
+                    <textarea name="message"
+                              placeholder="Write your message"
+                              required></textarea>
+
+                </div>
+
+                <button type="submit"
+                        class="login-submit">
+
+                    Send Message
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

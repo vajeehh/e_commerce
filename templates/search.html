@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="featured-section">
+
+    <div class="section-title">
+
+        <span></span>
+
+        <h2>
+            Search Result :
+            {{ query }}
+        </h2>
+
+        <span></span>
+
+    </div>
+
+    <div class="featured-grid">
+
+        {% for product in products %}
+
+        <div class="featured-card">
+
+            <img src="{{ product.image.url }}">
+
+            <div class="featured-content">
+
+                <h3>{{ product.name }}</h3>
+
+                <div class="price-row">
+
+                    <div class="offer-price">
+
+                        ₹{{ product.offer_price }}
+
+                    </div>
+
+                </div>
+
+                <a href="{% url 'product_detail' product.id %}"
+                   class="add-cart-btn">
+
+                    View Product
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <h2 style="color:black;">
+            No products found
+        </h2>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

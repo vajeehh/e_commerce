@@ -1,0 +1,9 @@
+{% for order in orders %}
+
+<h3>{{ order.user.username }}</h3>
+
+<p>{{ order.product.name }}</p>
+
+<p>₹{{ order.total_price }}</p>
+
+{% endfor %}
