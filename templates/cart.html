@@ -1,140 +1,114 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
+{% if messages %}
+  <div class="message-box">
+    {% for message in messages %}
+      <div class="message {{ message.tags }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
 
-{% block content %}
+<body class="cart-page">
 
-<section class="cart-page">
+<!-- NAVBAR -->
+<!-- MODERN NAVBAR -->
+<div class="navbar">
 
-    <!-- LEFT SIDE -->
-
-    <div class="cart-left">
-
-        {% for item in cart_items %}
-
-        <div class="cart-card">
-
-            <!-- IMAGE -->
-
-            <div class="cart-image">
-
-                <img src="{{ item.product.image.url }}">
-
-            </div>
-
-            <!-- CONTENT -->
-
-            <div class="cart-content">
-
-                <h2>{{ item.product.name }}</h2>
-
-                <p class="cart-category">
-
-                    {{ item.product.category.name }}
-
-                </p>
-
-                <div class="cart-price">
-
-                    ₹{{ item.product.offer_price }}
-
-                </div>
-
-                <!-- QUANTITY -->
-
-                <div class="quantity-box">
-
-    <a href="{% url 'decrease_quantity' item.id %}"
-       class="qty-btn">
-
-        -
-
-    </a>
-
-    <span class="qty-count">
-
-        {{ item.quantity }}
-
-    </span>
-
-    <a href="{% url 'increase_quantity' item.id %}"
-       class="qty-btn">
-
-        +
-
-    </a>
-
-</div>
-            </div>
-
-            <!-- RIGHT -->
-
-            <div class="cart-right">
-
-                <div class="item-total">
-
-                    ₹{{ item.total_price }}
-
-                </div>
-
-                <a href="{% url 'remove_item' item.id %}"
-                   class="remove-btn">
-
-                    Remove
-
-                </a>
-
-            </div>
-
+    <a href="{% url 'home' %}" class="logo-link">
+        <div class="logo">
+            🛍️ PrimeShop
         </div>
+    </a>
 
-        {% empty %}
-
-        <h2 style="color:black;">
-            Your cart is empty
-        </h2>
-
-        {% endfor %}
-
+    <div class="nav-center">
+        <input type="text" placeholder="Search products..." class="search-bar">
     </div>
 
-    <!-- SUMMARY -->
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
 
-    <div class="cart-summary">
-
-        <h2>Order Summary</h2>
-
-        <div class="summary-row">
-
-            <span>Items</span>
-
-            <span>{{ cart_items.count }}</span>
-
-        </div>
-
-        <div class="summary-row">
-
-            <span>Total</span>
-
-            <span>₹{{ total }}</span>
-
-        </div>
-
-        <div class="summary-total">
-
-            <span>Grand Total</span>
-
-            <span>₹{{ total }}</span>
-
-        </div>
-
-        <a href="{% url 'checkout' %}" class="checkout-btn">
-
-            Checkout
-
+        <a href="{% url 'cart' %}" class="cart-link">
+            🛒 <span class="cart-count">{{ cart_count }}</span>
         </a>
 
+        <a href="{% url 'login' %}" class="login-btn">Login</a>
     </div>
 
-</section>
+</div>
 
-{% endblock %}
+<!-- CENTERED CART -->
+<div class="cart-container">
+
+    <h2>Your Cart 🛒</h2>
+
+    {% if items %}
+    <table class="cart-table">
+
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>
+                    <img src="{{ item.product.image.url }}">
+                </td>
+                <td>{{ item.product.name }}</td>
+                <td>₹{{ item.product.price }}</td>
+                <td>
+    <div class="qty-box">
+        <a href="{% url 'decrease_qty' item.id %}" class="qty-btn">−</a>
+        <span class="qty">{{ item.quantity }}</span>
+        <a href="{% url 'increase_qty' item.id %}" class="qty-btn">+</a>
+    </div>
+</td>
+                <td>₹{{ item.total_price }}</td>
+                <td>
+                    <a href="{% url 'remove_item' item.id %}" class="remove-btn">Remove</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+{% endif %}
+    {% if items %}
+
+<table class="cart-table">
+    ...
+</table>
+
+<div class="total-box">
+    <h3>Total: ₹{{ total }}</h3>
+
+    <div class="cart-actions">
+        <a href="{% url 'checkout' %}" class="buy-btn">🛒 Buy Now</a>
+        <a href="{% url 'home' %}" class="continue-btn">Continue Shopping</a>
+    </div>
+</div>
+
+{% else %}
+
+<p class="empty">Your cart is empty 😢</p>
+
+{% endif %}
+</div>
+
+</body>
+</html>

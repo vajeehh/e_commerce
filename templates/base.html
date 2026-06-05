@@ -1,303 +1,83 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>
-        {% block title %}MenVerse{% endblock %}
-    </title>
-
-    <link rel="stylesheet"
-          href="{% static 'css/style.css' %}">
-
+    <title>{% block title %}PrimeShop{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
-<body>
+<body class="page">
 
-<!-- ================= NAVBAR ================= -->
-
-<header class="navbar">
-
-    <!-- LOGO -->
-
-    <a href="{% url 'home' %}"
-       class="logo-area">
-
-        <div class="logo-icon">
-            M
-        </div>
-
-        <div class="logo-text">
-
-            <h2>MenVerse</h2>
-
-            <span>Wear Confidence</span>
-
-        </div>
-
-    </a>
-
-    <!-- NAV LINKS -->
-
-<nav class="nav-links">
-
-    <a href="{% url 'home' %}">
-        Home
-    </a>
-
-    <a href="{% url 'new_arrivals' %}">
-        New Arrivals
-    </a>
-
-    <a href="{% url 'contact' %}">
-        Contact
-    </a>
-
-</nav>
-
-<!-- SEARCH BAR -->
-
-<form action="{% url 'search_products' %}"
-      method="GET"
-      class="nav-search">
-
-    <input type="text"
-           name="q"
-           placeholder="Search products...">
-
-    <button type="submit">
-        🔍
-    </button>
-
-</form>
-
-    <!-- RIGHT SIDE -->
-<!-- RIGHT SIDE -->
-
-<div class="nav-right">
-
-    {% if user.is_staff %}
-
-    <a href="{% url 'add_product' %}"
-       class="lux-btn admin-btn">
-
-        ✨ Add Product
-
-    </a>
-
-    {% endif %}
-
-    <!-- PROFILE -->
-
-    {% if user.is_authenticated %}
-
-    <a href="{% url 'profile' %}"
-       class="profile-btn">
-
-        <div class="profile-circle">
-            {{ user.username|first|upper }}
-        </div>
-
-        <span>
-            {{ user.username }}
-        </span>
-
-    </a>
-
-    {% endif %}
-
-    <!-- CART -->
-
-    <a href="{% url 'cart' %}"
-       class="cart-icon luxury-cart">
-
-        🛒
-
-        <span class="cart-count">
-            {{ cart_count }}
-        </span>
-
-    </a>
-
-    <!-- LOGIN / LOGOUT -->
-
-    {% if user.is_authenticated %}
-
-    <a href="{% url 'logout' %}"
-       class="lux-btn logout-btn">
-
-        Logout
-
-    </a>
-
-    {% else %}
-
-    <a href="{% url 'login' %}"
-       class="lux-btn login-dark">
-
-        Login
-
-    </a>
-
-    {% endif %}
-
-</div>
-
-</header>
-
-<!-- ================= DJANGO MESSAGE ================= -->
-
+<!-- 🔔 MESSAGES -->
 {% if messages %}
-
 <div class="message-box">
-
     {% for message in messages %}
-
-    <div class="message {{ message.tags }}">
-
-        {{ message }}
-
-    </div>
-
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
     {% endfor %}
-
 </div>
-
-<script>
-
-setTimeout(function(){
-
-    let msg = document.querySelector(".message-box");
-
-    if(msg){
-
-        msg.style.display = "none";
-    }
-
-},3000);
-
-</script>
-
 {% endif %}
 
-<!-- ================= CONTENT ================= -->
+<!-- 🔝 NAVBAR -->
+<div class="navbar">
 
-{% block content %}
-{% endblock %}
+    <a href="{% url 'home' %}" class="logo-link">
+        <div class="logo">🛍️ PrimeShop</div>
+    </a>
 
-<!-- ================= FOOTER ================= -->
+    <div class="nav-center">
+        <input type="text" placeholder="Search products..." class="search-bar">
+    </div>
 
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+
+        <a href="{% url 'cart' %}" class="cart-link">
+            🛒 <span class="cart-count">{{ cart_count }}</span>
+        </a>
+
+        {% if user.is_authenticated %}
+            <span style="color:white;">👤 {{ user.username }}</span>
+        {% else %}
+            <a href="{% url 'login' %}" class="login-btn">Login</a>
+        {% endif %}
+    </div>
+
+</div>
+
+<!-- 📦 MAIN CONTENT -->
+<div class="main-content">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<!-- 🔻 FOOTER -->
 <footer class="footer">
 
-    <div class="footer-top">
+    <div class="footer-container">
 
-        <!-- BRAND -->
-
-        <div class="footer-box">
-
-            <div class="footer-logo">
-
-                <div class="footer-logo-icon">
-                    M
-                </div>
-
-                <div>
-
-                    <h2>MenVerse</h2>
-
-                    <span>
-                        Wear Confidence
-                    </span>
-
-                </div>
-
-            </div>
-
-            <p>
-                MenVerse is your destination for
-                premium men's fashion and luxury style.
-            </p>
-
+        <div class="footer-section">
+            <h2>🛍️ PrimeShop</h2>
+            <p>Your one-stop shop for everything.</p>
         </div>
 
-        <!-- LINKS -->
-
-        <div class="footer-box">
-
-            <h3>Shop</h3>
-
-            <a href="{% url 'category_products' 'Shirts' %}">Shirts</a>
-            <a href="{% url 'category_products' 'T-Shirts' %}">T-Shirts</a>
-            <a href="{% url 'category_products' 'Jeans' %}">Jeans</a>
-            <a href="{% url 'category_products' 'Jackets' %}">Jackets</a>
-            <a href="{% url 'category_products' 'Shorts' %}">Shorts</a>
-            <a href="{% url 'category_products' 'Accessories' %}">Accessories</a>
-
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'cart' %}">Cart</a>
         </div>
 
-        <!-- SUPPORT -->
-
-        <div class="footer-box">
-
-            <h3>Support</h3>
-
-            <a href="#">Track Order</a>
-            <a href="#">Returns</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Help Center</a>
-
-        </div>
-
-        <!-- NEWSLETTER -->
-
-        <div class="footer-box">
-
-            <h3>Newsletter</h3>
-
-            <p>
-                Subscribe for latest offers.
-            </p>
-
-            <form class="newsletter">
-
-                <input type="email"
-                       placeholder="Enter your email">
-
-                <button>
-                    →
-                </button>
-
-            </form>
-
+        <div class="footer-section">
+            <h3>Contact</h3>
+            <p>Email: support@primeshop.com</p>
         </div>
 
     </div>
 
-    <!-- BOTTOM -->
-
     <div class="footer-bottom">
-
-        <p>
-            © 2026 MenVerse.
-            All Rights Reserved.
-        </p>
-
-        <div class="footer-icons">
-
-            <span>🔒 Secure</span>
-
-            <span>💎 Premium</span>
-
-            <span>🎧 Support</span>
-
-        </div>
-
+        © 2026 PrimeShop
     </div>
 
 </footer>

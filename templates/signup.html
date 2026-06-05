@@ -1,100 +1,46 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
 
-{% block title %}Signup{% endblock %}
+<body class="auth-page">
 
-{% block content %}
-
-<section class="signup-page">
-
-    <div class="signup-container">
-
-        <!-- LEFT -->
-
-        <div class="signup-left">
-
-            <h4>JOIN MENVERSE</h4>
-
-            <h1>
-                Create Your <span>Account</span>
-            </h1>
-
-            <p>
-                Discover premium men's fashion,
-                exclusive collections and luxury style.
-            </p>
-
-            <img src="{% static 'images/signup-banner.png' %}"
-                 alt="Signup Image">
-
-        </div>
-
-        <!-- RIGHT -->
-
-        <div class="signup-right">
-
-            <h2>Create Account</h2>
-
-            <form method="POST">
-
-                {% csrf_token %}
-
-                <div class="input-box">
-
-                    <label>Username</label>
-
-                    <input type="text"
-                           name="username"
-                           placeholder="Enter username"
-                           required>
-
-                </div>
-
-                <div class="input-box">
-
-                    <label>Email</label>
-
-                    <input type="email"
-                           name="email"
-                           placeholder="Enter email"
-                           required>
-
-                </div>
-
-                <div class="input-box">
-
-                    <label>Password</label>
-
-                    <input type="password"
-                           name="password"
-                           placeholder="Enter password"
-                           required>
-
-                </div>
-
-                <button type="submit"
-                        class="signup-submit">
-
-                    Create Account
-
-                </button>
-
-            </form>
-
-            <p class="login-link">
-
-                Already have an account?
-
-                <a href="{% url 'login' %}">
-                    Login
-                </a>
-
-            </p>
-
-        </div>
-
+<div class="login-container">
+    
+    <!-- Left Side -->
+    <div class="login-left">
+        <h1>Create Account 🚀</h1>
+        <p>Join PrimeShop and start shopping today</p>
     </div>
 
-</section>
+    <!-- Right Side -->
+    <div class="login-right">
+        <h2>Sign Up</h2>
 
-{% endblock %}
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <p class="extra">
+            Already have an account? <a href="{% url 'login' %}">Login</a>
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>
